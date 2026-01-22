@@ -50,6 +50,21 @@ def load_file (filename: str) -> list[str]:
     infile.close()
     return lines
 
+def convert_english_to_morse(lines: list[str]) -> str:
+    converted_text = ""
+    for line in lines:
+        line = line.upper()
+        print(repr(line)) #REPR = Raw representation of a stringc
+        for char in line: 
+            print(repr(char))
+            if char in english_morse_dict: 
+                converted_text += english_morse_dict[char] + " " #space to seperate morse strings (for comments in general, thinjk about if you look at this same code a month from it was written)
+            elif char == " " or char == "\n":
+                converted_text += char
+            else: 
+                print("Unrecognized Char")
+    return converted_text
+
 def main(): 
     print("Enter -m for english to morse and -t for morse to english. \nFollow your command with the input file name and output filename. \nCMD>", end="")
     #user_str = input()
@@ -60,11 +75,12 @@ def main():
     lines = load_file(infile_name)
     print(lines)
     if conversion_type == "-m":
-        #TODO: call converted_lines = convert_english_to_morse(lines) 
+        converted_text = convert_english_to_morse(lines) 
+        print ("converted text:", converted_text)
         pass
     elif conversion_type == "-t":
         #TODO: call converted_lines = convert_morse_to_english(lines) 
         pass
-    #TODO call savee_file(outfile_name, converted_lines)
+    #TODO call savee_file(outfile_name, converted_lines) DO THIS FOR PRACTICE
 
 main()
